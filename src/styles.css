@@ -368,6 +368,15 @@ dd {
   align-items: center;
 }
 
+.endpoint-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #948980;
+  font-size: 0.68rem;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
 input[type="range"].soul-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -427,6 +436,85 @@ output {
   color: #fff7ef;
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+.skin-suggest {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--accent-soft);
+}
+
+.skin-hint {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.skin-chips {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.skin-chip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  background: transparent;
+  border: 1px solid var(--accent-soft);
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.skin-chip:hover {
+  border-color: var(--accent);
+}
+
+.skin-chip.is-picked {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.skin-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.skin-sample {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: -3px;
+  margin-left: 6px;
+}
+
+.skin-id {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.skin-de {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.skin-clear {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  padding: 0;
+  text-decoration: underline;
 }
 
 .menu-note {

@@ -202,7 +202,7 @@ export function buildDefaults(game) {
     group.sliders.forEach(([, key]) => {
       if (game.choices?.[key]) {
         values[key] = game.choices[key];
-        notes[key] = "manual";
+        notes[key] = game.choiceNotes?.[key] ?? "manual";
       } else {
         values[key] = 128;
         notes[key] = "neutral";
@@ -414,6 +414,167 @@ export function applyPhotoColors(values, notes, colors) {
   set("Pupil Color", colors.pupil);
   set("Right Pupil Color", colors.rightPupil);
   set("Left Pupil Color", colors.leftPupil);
+}
+
+// ---- Base skin color suggestion (added 2026-11-04) ----
+// Bloodborne's Base Skin Color is a 40-swatch grid with no labels. The
+// Day 2 master run measured the rendered in-game RGB of every swatch
+// (calibration-grade, 2-3s settled holds). This samples the photo's
+// skin tone and ranks the 40 swatches by CIEDE2000 color distance so
+// the UI can SUGGEST the closest 2-3 for user confirmation — never
+// a silent auto-set. Skin is the one color row that works this way:
+// every other sampled row (hair, brow, ...) writes a direct RGB value,
+// but Base Skin Color is a choice of swatch, so the output is a
+// ranking, not a value.
+
+// Median skin RGB from forehead center + both cheeks. Beards, shadows,
+// and glints are mitigated by a skin-likeness filter (red-dominant,
+// sane luminance) and the median; a bad sample stays correctable
+// because the suggestion is always confirmed by hand.
+export function sampleSkinColor(image, points) {
+  const p = (i) => points[i];
+  if (!points || points.length < 468) return null;
+  const dist = (a, b) => Math.hypot(p(a).x - p(b).x, p(a).y - p(b).y);
+  const faceHeight = dist(10, 152) || 0.5;
+  const px = Math.max(image.width, image.height);
+  const medium = Math.max(3, px * 0.012);
+  const at = (x, y) => ({ x, y });
+
+  const regions = [
+    at(p(10).x, p(10).y + 0.18 * faceHeight), // forehead center
+    at((p(234).x + p(2).x) / 2, (p(234).y + p(2).y) / 2), // left cheek
+    at((p(454).x + p(2).x) / 2, (p(454).y + p(2).y) / 2), // right cheek
+  ];
+
+  const kept = [];
+  for (const pt of regions) {
+    if (!pt || pt.x < 0 || pt.x > 1 || pt.y < 0 || pt.y > 1) continue;
+    const cx = Math.round(pt.x * (image.width - 1));
+    const cy = Math.round(pt.y * (image.height - 1));
+    const r = Math.max(1, Math.round(medium));
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        if (dx * dx + dy * dy > r * r) continue;
+        const x = cx + dx;
+        const y = cy + dy;
+        if (x < 0 || y < 0 || x >= image.width || y >= image.height) continue;
+        const i = (y * image.width + x) * 4;
+        const cr = image.data[i];
+        const cg = image.data[i + 1];
+        const cb = image.data[i + 2];
+        const lum = 0.299 * cr + 0.587 * cg + 0.114 * cb;
+        // Skin is red-dominant; drop shadows, glints, and beard hair.
+        if (cr > cb && lum > 25 && lum < 245) kept.push([cr, cg, cb]);
+      }
+    }
+  }
+  if (!kept.length) return null;
+  return [
+    medianChannel(kept.map((c) => c[0])),
+    medianChannel(kept.map((c) => c[1])),
+    medianChannel(kept.map((c) => c[2])),
+  ];
+}
+
+// sRGB (0-255) -> CIELAB (D65). Standard conversion.
+export function srgbToLab([r, g, b]) {
+  const lin = (c) => {
+    const v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  const rl = lin(r);
+  const gl = lin(g);
+  const bl = lin(b);
+  // XYZ (D65), scaled to 0-100
+  const x = (rl * 0.4124 + gl * 0.3576 + bl * 0.1805) * 100;
+  const y = (rl * 0.2126 + gl * 0.7152 + bl * 0.0722) * 100;
+  const z = (rl * 0.0193 + gl * 0.1192 + bl * 0.9505) * 100;
+  const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const xn = 95.047;
+  const yn = 100.0;
+  const zn = 108.883;
+  const fx = f(x / xn);
+  const fy = f(y / yn);
+  const fz = f(z / zn);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+
+// CIEDE2000 color distance (kL = kC = kH = 1). Lower = closer.
+export function ciede2000([l1, a1, b1], [l2, a2, b2]) {
+  const deg = Math.PI / 180;
+  const c1 = Math.hypot(a1, b1);
+  const c2 = Math.hypot(a2, b2);
+  const cBar = (c1 + c2) / 2;
+  const g = 0.5 * (1 - Math.sqrt(Math.pow(cBar, 7) / (Math.pow(cBar, 7) + Math.pow(25, 7))));
+  const a1p = a1 * (1 + g);
+  const a2p = a2 * (1 + g);
+  const c1p = Math.hypot(a1p, b1);
+  const c2p = Math.hypot(a2p, b2);
+  const h1p = Math.atan2(b1, a1p) / deg + (Math.atan2(b1, a1p) < 0 ? 360 : 0);
+  const h2p = Math.atan2(b2, a2p) / deg + (Math.atan2(b2, a2p) < 0 ? 360 : 0);
+  const dLp = l2 - l1;
+  const dCp = c2p - c1p;
+  let dhp;
+  if (c1p * c2p === 0) {
+    dhp = 0;
+  } else if (Math.abs(h2p - h1p) <= 180) {
+    dhp = h2p - h1p;
+  } else if (h2p - h1p > 180) {
+    dhp = h2p - h1p - 360;
+  } else {
+    dhp = h2p - h1p + 360;
+  }
+  const dHp = 2 * Math.sqrt(c1p * c2p) * Math.sin((dhp / 2) * deg);
+  const lBarp = (l1 + l2) / 2;
+  const cBarp = (c1p + c2p) / 2;
+  let hBarp;
+  if (c1p * c2p === 0) {
+    hBarp = h1p + h2p;
+  } else if (Math.abs(h1p - h2p) <= 180) {
+    hBarp = (h1p + h2p) / 2;
+  } else if (h1p + h2p < 360) {
+    hBarp = (h1p + h2p + 360) / 2;
+  } else {
+    hBarp = (h1p + h2p - 360) / 2;
+  }
+  const t =
+    1 -
+    0.17 * Math.cos((hBarp - 30) * deg) +
+    0.24 * Math.cos(2 * hBarp * deg) +
+    0.32 * Math.cos((3 * hBarp + 6) * deg) -
+    0.2 * Math.cos((4 * hBarp - 63) * deg);
+  const dRo = 30 * Math.exp(-Math.pow((hBarp - 275) / 25, 2));
+  const rC = 2 * Math.sqrt(Math.pow(cBarp, 7) / (Math.pow(cBarp, 7) + Math.pow(25, 7)));
+  const sL = 1 + (0.015 * Math.pow(lBarp - 50, 2)) / Math.sqrt(20 + Math.pow(lBarp - 50, 2));
+  const sC = 1 + 0.045 * cBarp;
+  const sH = 1 + 0.015 * cBarp * t;
+  const rT = -Math.sin(2 * dRo * deg) * rC;
+  return Math.sqrt(
+    Math.pow(dLp / sL, 2) +
+      Math.pow(dCp / sC, 2) +
+      Math.pow(dHp / sH, 2) +
+      rT * (dCp / sC) * (dHp / sH),
+  );
+}
+
+// Rank swatch entries [swR, swG, swB, renR, renG, renB] by CIEDE2000
+// distance between the photo's skin tone and each swatch's RENDERED
+// (in-game) color. Rendered — not the thumbnail — because the game's
+// lighting/shader shifts tones (measured Day 1 + Day 2).
+export function rankSkinSwatches(skinRgb, swatches) {
+  const skinLab = srgbToLab(skinRgb);
+  return swatches
+    .map(([sr, sg, sb, rr, rg, rb], index) => {
+      const id = `BSC-${String(index + 1).padStart(3, "0")}`;
+      const rendered = [rr, rg, rb];
+      return {
+        id,
+        swatch: [sr, sg, sb],
+        rendered,
+        deltaE: ciede2000(skinLab, srgbToLab(rendered)),
+      };
+    })
+    .sort((a, b) => a.deltaE - b.deltaE);
 }
 
 export function download(filename, content) {

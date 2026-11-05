@@ -1,7 +1,7 @@
 import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/vision_bundle.mjs";
 import "./styles.css";
 import { games, getGame } from "./games/index.js";
-import { buildDefaults, getConfidenceMessage, download, csvCell, escapeHtml, samplePhotoColors, applyPhotoColors, photoDrivenCount } from "./engine.js";
+import { buildDefaults, getConfidenceMessage, download, csvCell, escapeHtml, samplePhotoColors, applyPhotoColors, photoDrivenCount, sampleSkinColor } from "./engine.js";
 
 const app = document.querySelector("#app");
 
@@ -22,6 +22,8 @@ let state = {
   coverage: null,
   imageName: "",
   landmarks: [],
+  skinSuggestions: null,
+  skinSample: null,
 };
 
 render();
@@ -84,6 +86,8 @@ function selectGame(gameId) {
     coverage: null,
     landmarks: [],
     imageName: "",
+    skinSuggestions: null,
+    skinSample: null,
     status: faceLandmarker
       ? `Switched to ${getGame(gameId).name}. Upload a face image to begin.`
       : "Loading face analysis model...",
@@ -148,6 +152,7 @@ function render() {
           <p>${escapeHtml(getConfidenceMessage(state.confidence, !!state.metrics))}</p>
           ${renderChecks(state.checks)}
           ${renderCoverage(state.coverage)}
+          ${renderSkinSuggestions(state)}
           <dl class="metrics">${renderMetrics(state.metrics)}</dl>
         </aside>
       </section>
@@ -158,7 +163,7 @@ function render() {
             <p class="eyebrow">Recommended values</p>
             <h2>Slider Sheet − ${escapeHtml(game.name)}</h2>
           </div>
-          <p>Values follow ${escapeHtml(game.name)}'s creation menus. "Neutral" rows and labelled choices are manual — tune them in-game.</p>
+          <p>Values follow ${escapeHtml(game.name)}'s creation menus. "Neutral" rows are untouched defaults, "reference" rows show values observed on the recorded Day-1 character (not verified defaults), and labelled choices are manual — tune them in-game.</p>
         </div>
         ${game.menuNote ? `<p class="menu-note">${escapeHtml(game.menuNote)}</p>` : ""}
         <div class="slider-grid">
@@ -168,7 +173,7 @@ function render() {
 
       <section class="research">
         <h2>How this works</h2>
-        <p>MediaPipe face landmarks measure proportions such as eye spacing, mouth width, jaw width, chin height, and nose length. Those measurements are mapped to the Soulsbourne family's shared 0-255 slider categories. Hair, brow, beard, eyelash, and pupil colors are sampled from the photo itself (rows marked "sampled"); skin tones stay manual until their in-game encoding is decoded.</p>
+        <p>MediaPipe face landmarks measure proportions such as eye spacing, mouth width, jaw width, chin height, and nose length. Those measurements are mapped to the Soulsbourne family's shared 0-255 slider categories. Hair, brow, beard, eyelash, and pupil colors are sampled from the photo itself (rows marked "sampled"). Base Skin Color is suggested from your photo\u2019s skin tone against 40 measured in-game renders — you pick the match, it is never auto-set.</p>
         <p>This is not a save editor and does not claim exact in-game mesh reconstruction. The next quality jump is calibration: feed in screenshot pairs of real faces and generated results, then tune these mappings against actual output.</p>
         <p class="colophon">
           Fan project, unofficial. Character creation menus belong to FromSoftware / Sony. Face model runs entirely in your browser — your photo is never uploaded.
@@ -201,6 +206,7 @@ function renderGroup(game, group) {
             `;
           }
           const scalar = typeof value === "number" ? value : 128;
+          const ep = game.endpoints?.[key];
           return `
             <div class="slider-row">
               <div class="slider-copy">
@@ -218,6 +224,13 @@ function renderGroup(game, group) {
                   data-key="${escapeHtml(key)}"
                   aria-label="${escapeHtml(label)}"
                 />
+                ${
+                  ep
+                    ? `<div class="endpoint-labels" aria-hidden="true"><span>${escapeHtml(
+                        ep[0],
+                      )}</span><span>${escapeHtml(ep[1])}</span></div>`
+                    : ""
+                }
               </div>
               <output data-out="${escapeHtml(key)}">${scalar}</output>
             </div>
@@ -226,6 +239,41 @@ function renderGroup(game, group) {
         .join("")}
     </article>
   `;
+}
+
+function renderSkinSuggestions(state) {
+  const suggestions = state.skinSuggestions;
+  if (!suggestions || !suggestions.length) return "";
+  const picked = state.result?.values?.["Base Skin Color"];
+  const sample = state.skinSample;
+  const sampleChip = sample
+    ? `<span class="skin-dot skin-sample" style="background:rgb(${sample[0]},${sample[1]},${sample[2]})" title="Skin tone sampled from your photo"></span>`
+    : "";
+  const chips = suggestions
+    .map((sg) => {
+      const [r, g, b] = sg.rendered;
+      const isPicked = picked === sg.id;
+      return `
+        <button type="button" class="skin-chip ${isPicked ? "is-picked" : ""}"
+          data-skin="${sg.id}" aria-pressed="${isPicked}"
+          title="Rendered in-game color">
+          <span class="skin-dot" style="background:rgb(${r},${g},${b})"></span>
+          <span class="skin-id">${escapeHtml(sg.id)}</span>
+          <span class="skin-de">ΔE ${sg.deltaE.toFixed(1)}</span>
+        </button>`;
+    })
+    .join("");
+  return `
+    <div class="skin-suggest">
+      <p class="label">Suggested base skin ${sampleChip}</p>
+      <p class="skin-hint">Closest matches for your photo's skin tone (dot = sampled tone). Tap one to put it on the sheet — then confirm it in-game.</p>
+      <div class="skin-chips">${chips}</div>
+      ${
+        picked && picked !== "Manual"
+          ? `<button type="button" class="skin-clear" data-skin-clear>Clear back to Manual</button>`
+          : ""
+      }
+    </div>`;
 }
 
 function renderChecks(checks) {
@@ -300,6 +348,8 @@ function bindEvents() {
       coverage: null,
       landmarks: [],
       imageName: "Calibration preset",
+      skinSuggestions: null,
+      skinSample: null,
       status: `Loaded the neutral ${game.name} preset so you can inspect the full sheet.`,
     });
   });
@@ -312,6 +362,27 @@ function bindEvents() {
     grid.addEventListener("input", onSliderInput);
     grid.addEventListener("change", onSliderChange);
   }
+
+  document.querySelectorAll("[data-skin]").forEach((chip) => {
+    chip.addEventListener("click", () => applySkinSuggestion(chip.dataset.skin));
+  });
+  const clear = document.querySelector("[data-skin-clear]");
+  if (clear) clear.addEventListener("click", () => applySkinSuggestion("Manual", "manual"));
+}
+
+function applySkinSuggestion(id, note) {
+  state = {
+    ...state,
+    result: {
+      ...state.result,
+      values: { ...state.result.values, "Base Skin Color": id },
+      notes: {
+        ...state.result.notes,
+        "Base Skin Color": note || "suggested — confirm in-game",
+      },
+    },
+  };
+  render();
 }
 
 function onSliderInput(event) {
@@ -399,6 +470,22 @@ async function analyzeImage(image) {
     } catch (colorError) {
       // Keep the neutral color rows; geometry result still stands.
     }
+    let skinSuggestions = null;
+    let skinSample = null;
+    try {
+      const canvas2 = document.createElement("canvas");
+      canvas2.width = image.naturalWidth || image.width;
+      canvas2.height = image.naturalHeight || image.height;
+      const ctx2 = canvas2.getContext("2d", { willReadFrequently: true });
+      ctx2.drawImage(image, 0, 0, canvas2.width, canvas2.height);
+      const px2 = ctx2.getImageData(0, 0, canvas2.width, canvas2.height);
+      skinSample = sampleSkinColor(px2, landmarks);
+      if (skinSample && typeof game.suggestBaseSkin === "function") {
+        skinSuggestions = game.suggestBaseSkin(skinSample, 3);
+      }
+    } catch (skinError) {
+      // Suggestion stays unavailable; the sheet still stands.
+    }
     setState({
       isLoading: false,
       result: { values: analysis.values, notes: analysis.notes },
@@ -407,6 +494,8 @@ async function analyzeImage(image) {
       checks: analysis.checks || null,
       coverage: photoDrivenCount(analysis.notes),
       landmarks,
+      skinSuggestions,
+      skinSample,
       status: `Analyzed ${state.imageName || "image"} for ${game.name}. Slider sheet updated.`,
     });
   } catch (error) {
