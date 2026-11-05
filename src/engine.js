@@ -125,6 +125,13 @@ export function photoDrivenCount(notes) {
 // Apply the shared Souls-family geometry->slider mapping. Only rows present in
 // `values` are written, so a game that omits a slider simply ignores that line.
 // Manual placeholders are left untouched (they stay at their default).
+// DIRECTION CONVENTION: output ranges must match the in-game axis direction,
+// verified against slider-bar screenshots (Day 2 capture). "Bigger metric ->
+// bigger value" is WRONG for sliders whose max end is the smaller feature
+// ([Wide|Narrow], [Long|Short]) or whose metric grows downward in image
+// coords (y-down: bigger y-diff = lower feature). Twelve sliders were
+// inverted on this exact mistake (fixed 2026-11-04); the direction-lock
+// test guards them.
 export function applySharedInference(values, notes, m) {
   const set = (key, raw, note = "inferred") => {
     if (!(key in values)) return;
@@ -144,11 +151,11 @@ export function applySharedInference(values, notes, m) {
   set("Apparent Age", mapRange(m.frown, 0, 0.45, 110, 176), "weak inference");
   set("Facial Aesthetic", mapRange(Math.abs(m.faceRatio - 1.35), 0, 0.25, 150, 88));
   set("Form Emphasis", mapRange(m.cheekWidthRatio, 0.7, 1.0, 92, 180));
-  set("Nose Size", mapRange(m.noseWidthRatio, 0.23, 0.38, 72, 206));
+  set("Nose Size", mapRange(m.noseWidthRatio, 0.23, 0.38, 206, 72)); // [Wide|Narrow]: wider nose -> smaller value
   set("Nose/Forehead Ratio", mapRange(m.noseLengthRatio, 0.18, 0.33, 76, 204));
-  set("Vertical Facial Spacing", mapRange(m.mouthPosition, 0.61, 0.76, 72, 206));
+  set("Vertical Facial Spacing", mapRange(m.mouthPosition, 0.61, 0.76, 206, 72)); // [Wide|Narrow]: more spread -> smaller value
   set("Facial Feature Slant", mapRange(m.eyeSlant, -0.035, 0.035, 84, 190));
-  set("Horizontal Facial Spacing", mapRange(m.eyeSpacing, 0.2, 0.34, 78, 202));
+  set("Horizontal Facial Spacing", mapRange(m.eyeSpacing, 0.2, 0.34, 202, 78)); // [Wide|Narrow]: more spread -> smaller value
   set("Forehead Depth", mapRange(m.faceRatio, 1.18, 1.55, 95, 184));
   set("Forehead Protrusion", mapRange(m.browHeight, -0.08, -0.025, 172, 84));
   set("Nose Bridge Height", mapRange(m.noseLengthRatio, 0.18, 0.33, 78, 214));
@@ -159,32 +166,32 @@ export function applySharedInference(values, notes, m) {
   set("Eye Position", mapRange(m.mouthPosition, 0.61, 0.76, 184, 92));
   set("Eye Size", mapRange(m.eyeSize, 0.025, 0.065, 80, 205));
   set("Eye Slant", mapRange(m.eyeSlant, -0.035, 0.035, 82, 200));
-  set("Eye Spacing", mapRange(m.eyeSpacing, 0.2, 0.34, 72, 214));
+  set("Eye Spacing", mapRange(m.eyeSpacing, 0.2, 0.34, 214, 72)); // [Wide|Narrow]: wider spacing -> smaller value
   set("Nose Ridge Depth", mapRange(m.noseLengthRatio, 0.18, 0.33, 92, 184));
   set("Nose Ridge Length", mapRange(m.noseLengthRatio, 0.18, 0.33, 75, 210));
-  set("Nose Position", mapRange(m.noseTipHeight, 0.17, 0.34, 82, 196));
-  set("Nose Tip Height", mapRange(m.noseTipHeight, 0.17, 0.34, 72, 216));
+  set("Nose Position", mapRange(m.noseTipHeight, 0.17, 0.34, 196, 82)); // [Down|Up]: lower nose -> smaller value
+  set("Nose Tip Height", mapRange(m.noseTipHeight, 0.17, 0.34, 216, 72)); // [Low|High]: lower tip -> smaller value
   set("Nose Height", mapRange(m.noseLengthRatio, 0.18, 0.33, 78, 212));
   set("Nose Slant", mapRange(m.noseJog, -0.04, 0.04, 78, 190));
   set("Nostril Size", mapRange(m.noseWidthRatio, 0.23, 0.38, 82, 208));
-  set("Nostril Width", mapRange(m.noseWidthRatio, 0.23, 0.38, 72, 216));
+  set("Nostril Width", mapRange(m.noseWidthRatio, 0.23, 0.38, 216, 72)); // [Wide|Narrow]: wider nostrils -> smaller value
   set("Nasal Size", mapRange(m.noseWidthRatio * m.noseLengthRatio, 0.045, 0.12, 78, 208));
   set("Cheekbone Height", mapRange(m.cheekWidthRatio, 0.7, 1.0, 90, 196));
   set("Cheekbone Width", mapRange(m.cheekWidthRatio, 0.7, 1.0, 72, 212));
-  set("Cheek Thickness", mapRange(m.faceRatio, 1.18, 1.55, 180, 82));
+  set("Cheek Thickness", mapRange(m.faceRatio, 1.18, 1.55, 82, 180)); // [Thick|Thin]: longer face -> thinner cheeks -> larger value
   set("Lip Shape", mapRange(m.lipThickness, 0.018, 0.06, 82, 214));
   set("Mouth Expression", mapRange(m.smile - m.frown, -0.2, 0.4, 82, 205), "expression-sensitive");
   set("Lip Fullness", mapRange(m.lipThickness, 0.018, 0.06, 72, 218));
   set("Lip Size", mapRange(m.mouthWidthRatio * m.lipThickness, 0.008, 0.036, 80, 206));
   set("Lip Thickness", mapRange(m.lipThickness, 0.018, 0.06, 78, 218));
   set("Mouth Position", mapRange(m.mouthPosition, 0.61, 0.76, 78, 210));
-  set("Mouth Width", mapRange(m.mouthWidthRatio, 0.32, 0.52, 76, 222));
+  set("Mouth Width", mapRange(m.mouthWidthRatio, 0.32, 0.52, 222, 76)); // [Wide|Narrow]: wider mouth -> smaller value
   set("Mouth-Chin Distance", mapRange(m.chinHeight, 0.05, 0.17, 74, 214));
-  set("Chin Length", mapRange(m.chinHeight, 0.05, 0.17, 74, 215));
+  set("Chin Length", mapRange(m.chinHeight, 0.05, 0.17, 215, 74)); // [Long|Short]: longer chin -> smaller value
   set("Chin Size", mapRange(m.jawWidthRatio, 0.55, 0.86, 84, 202));
   set("Chin Height", mapRange(m.chinHeight, 0.05, 0.17, 78, 210));
-  set("Chin Width", mapRange(m.jawWidthRatio, 0.55, 0.86, 72, 218));
-  set("Jaw Width", mapRange(m.jawWidthRatio, 0.55, 0.86, 70, 220));
+  set("Chin Width", mapRange(m.jawWidthRatio, 0.55, 0.86, 218, 72)); // [Wide|Narrow]: wider chin -> smaller value
+  set("Jaw Width", mapRange(m.jawWidthRatio, 0.55, 0.86, 220, 70)); // [Wide|Narrow]: wider jaw -> smaller value
   set("Jaw Contour", mapRange(m.faceRatio, 1.18, 1.55, 192, 74));
   set("Tone Around Eyes", mapRange(m.eyeSize, 0.025, 0.065, 170, 92));
   set("Eye Socket Brightness", mapRange(m.browHeight, -0.08, -0.025, 86, 172));
@@ -569,6 +576,8 @@ export function rankSkinSwatches(skinRgb, swatches) {
       const rendered = [rr, rg, rb];
       return {
         id,
+        row: Math.floor(index / 5) + 1, // grid position for finding it in-game
+        col: (index % 5) + 1,
         swatch: [sr, sg, sb],
         rendered,
         deltaE: ciede2000(skinLab, srgbToLab(rendered)),

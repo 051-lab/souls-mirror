@@ -255,11 +255,11 @@ function renderSkinSuggestions(state) {
       const isPicked = picked === sg.id;
       return `
         <button type="button" class="skin-chip ${isPicked ? "is-picked" : ""}"
-          data-skin="${sg.id}" aria-pressed="${isPicked}"
-          title="Rendered in-game color">
+          data-skin="${sg.id}" data-row="${sg.row}" data-col="${sg.col}" aria-pressed="${isPicked}"
+          title="Rendered in-game color — grid row ${sg.row}, col ${sg.col}">
           <span class="skin-dot" style="background:rgb(${r},${g},${b})"></span>
           <span class="skin-id">${escapeHtml(sg.id)}</span>
-          <span class="skin-de">ΔE ${sg.deltaE.toFixed(1)}</span>
+          <span class="skin-de">R${sg.row}C${sg.col} · ΔE ${sg.deltaE.toFixed(1)}</span>
         </button>`;
     })
     .join("");
@@ -364,13 +364,27 @@ function bindEvents() {
   }
 
   document.querySelectorAll("[data-skin]").forEach((chip) => {
-    chip.addEventListener("click", () => applySkinSuggestion(chip.dataset.skin));
+    chip.addEventListener("click", () =>
+      applySkinSuggestion(chip.dataset.skin, Number(chip.dataset.row), Number(chip.dataset.col)),
+    );
   });
   const clear = document.querySelector("[data-skin-clear]");
-  if (clear) clear.addEventListener("click", () => applySkinSuggestion("Manual", "manual"));
+  if (clear)
+    clear.addEventListener("click", () => {
+      state = {
+        ...state,
+        result: {
+          ...state.result,
+          values: { ...state.result.values, "Base Skin Color": "Manual" },
+          notes: { ...state.result.notes, "Base Skin Color": "manual" },
+        },
+      };
+      render();
+    });
 }
 
-function applySkinSuggestion(id, note) {
+function applySkinSuggestion(id, row, col) {
+  const gridPos = row && col ? ` (row ${row}, col ${col})` : "";
   state = {
     ...state,
     result: {
@@ -378,7 +392,7 @@ function applySkinSuggestion(id, note) {
       values: { ...state.result.values, "Base Skin Color": id },
       notes: {
         ...state.result.notes,
-        "Base Skin Color": note || "suggested — confirm in-game",
+        "Base Skin Color": `suggested — confirm in-game${gridPos}`,
       },
     },
   };
@@ -407,12 +421,30 @@ function onSliderChange(event) {
 
 function exportJson() {
   const game = currentGame();
-  download(`${game.id}-sliders.json`, JSON.stringify(state.result.values, null, 2));
+  const payload = {
+    meta: {
+      app: "souls-mirror",
+      game: game.id,
+      photo: state.imageName || null,
+      photoQuality: Math.round(state.confidence * 100) / 100,
+      exportedAt: new Date().toISOString(),
+    },
+    values: state.result.values,
+    notes: state.result.notes,
+  };
+  download(`${game.id}-sliders.json`, JSON.stringify(payload, null, 2));
 }
 
 function exportCsv() {
   const game = currentGame();
-  const rows = [["Game", "Group", "Slider", "Value", "Note"]];
+  const rows = [
+    ["META", "app", "souls-mirror"],
+    ["META", "game", game.id],
+    ["META", "photo", state.imageName || ""],
+    ["META", "photoQuality", String(Math.round(state.confidence * 100) / 100)],
+    ["META", "exportedAt", new Date().toISOString()],
+    ["Game", "Group", "Slider", "Value", "Note"],
+  ];
   game.sliderGroups.forEach((group) => {
     group.sliders.forEach(([label, key]) => {
       rows.push([game.name, group.name, label, state.result.values[key] ?? 128, state.result.notes[key] ?? ""]);
@@ -443,13 +475,20 @@ async function analyzeImage(image) {
     const detection = faceLandmarker.detect(image);
     const [landmarks] = detection.faceLandmarks;
     if (!landmarks) {
+      // Reset the whole photo-derived state: exporting the previous
+      // photo's sheet under a new photo's name would be a silent error.
       setState({
         isLoading: false,
         status: "No face found. Try a brighter front-facing image.",
+        result: defaultResult(game),
+        metrics: null,
         confidence: 0,
         checks: null,
         coverage: null,
         landmarks: [],
+        skinSuggestions: null,
+        skinSample: null,
+        imageName: "",
       });
       return;
     }

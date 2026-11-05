@@ -482,9 +482,14 @@ const endpoints = {
 // IDs are positional (BSC-001..040), NOT official names or save encodings.
 // Format per entry: [swatchR, swatchG, swatchB, renderedR, renderedG, renderedB].
 // Swatch RGB measured from the Day 1 grid (bb-creator-day1.mp4, SHA-256 9799c377...).
-// Rendered RGB measured from the Day 2 master run (2026-11-04): clean 2-3s
-// mid-hold 520x520 face crops, 5-point median sampling — calibration-grade.
-// (Day 1's 22 transient samples agreed within +4/+9/+10 mean offset.)
+// Rendered RGB measured from the Day 2 master run (2026-11-04): settled 2-3s
+// mid-hold 520x520 face crops, 5-point median sampling. Internally consistent
+// (same character across all 40) — valid for RANKING. Absolute colorimetry
+// is NOT established: the character's Skin Color modifier values
+// (Tone/Layer 1-3/Nose Bridge/Cheek) were not recorded, and the creator
+// lighting is blue-dim with video compression on top. Treat values as
+// relative, not absolute. (Day 1's 22 transient samples agreed within
+// +4/+9/+10 mean offset.)
 const baseSkinSwatches = [
   [135, 120, 112, 205, 177, 156], // BSC-001 (row 1, col 1)
   [140, 125, 115, 187, 164, 153], // BSC-002 (row 1, col 2)

@@ -70,6 +70,9 @@ const approx = (a, b, tol) => Math.abs(a - b) <= tol;
   check("ids are positional BSC-001..040",
     ranked.every((r) => /^BSC-\d{3}$/.test(r.id)) &&
     new Set(ranked.map((r) => r.id)).size === 40);
+  const bsc23 = ranked.find((r) => r.id === "BSC-023");
+  check("row/col grid position", bsc23.row === 5 && bsc23.col === 3,
+    `BSC-023 -> R${bsc23.row}C${bsc23.col}`);
 }
 
 // --- suggestBaseSkin: top-3 default, honors count ---
