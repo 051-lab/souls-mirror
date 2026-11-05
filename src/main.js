@@ -1,5 +1,31 @@
 import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/vision_bundle.mjs";
 import "./styles.css";
+
+// Day 2 rendered option thumbnails, resolved to URLs at build time.
+const thumbUrls = import.meta.glob("./assets/options/*.jpg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+function optionEntries(game, key) {
+  const spec = game.optionThumbs?.[key];
+  if (!spec) return [];
+  const entries = [];
+  for (let i = 1; i <= spec.count; i++) {
+    const n = String(i).padStart(2, "0");
+    const url = thumbUrls[`./assets/options/${spec.prefix}-${n}.jpg`];
+    if (!url) continue;
+    entries.push({
+      id: `${spec.idPrefix}-${n}`,
+      num: n,
+      thumb: url,
+      row: Math.ceil(i / spec.cols),
+      col: ((i - 1) % spec.cols) + 1,
+    });
+  }
+  return entries;
+}
 import { games, getGame } from "./games/index.js";
 import { buildDefaults, getConfidenceMessage, download, csvCell, escapeHtml, samplePhotoColors, applyPhotoColors, photoDrivenCount, sampleSkinColor } from "./engine.js";
 
@@ -195,6 +221,35 @@ function renderGroup(game, group) {
           const value = state.result.values[key] ?? 128;
           const note = state.result.notes[key] || "";
           if (typeof value === "string") {
+            const entries = optionEntries(game, key);
+            if (entries.length) {
+              const picked = entries.find((e) => e.id === value);
+              return `
+              <div class="slider-row">
+                <div class="slider-copy">
+                  <span>${escapeHtml(label)}</span>
+                  <em>${escapeHtml(note)} — ${entries.length} options, tap to browse</em>
+                </div>
+                <button type="button" class="choice-tag choice-pick" data-pick="${escapeHtml(key)}" aria-expanded="false">
+                  ${escapeHtml(value)} ▾
+                </button>
+              </div>
+              <div class="option-grid" data-pick-grid="${escapeHtml(key)}" hidden>
+                ${entries
+                  .map(
+                    (e) => `
+                  <button type="button" class="option-thumb ${picked?.id === e.id ? "is-picked" : ""}"
+                    data-pick-key="${escapeHtml(key)}" data-pick-id="${e.id}"
+                    data-row="${e.row}" data-col="${e.col}"
+                    title="${escapeHtml(e.id)} — grid row ${e.row}, col ${e.col}">
+                    <img loading="lazy" draggable="false" src="${e.thumb}" alt="${escapeHtml(e.id)}" />
+                    <span>${e.num}</span>
+                  </button>`,
+                  )
+                  .join("")}
+              </div>
+            `;
+            }
             return `
               <div class="slider-row">
                 <div class="slider-copy">
@@ -362,6 +417,32 @@ function bindEvents() {
     grid.addEventListener("input", onSliderInput);
     grid.addEventListener("change", onSliderChange);
   }
+
+  document.querySelectorAll("[data-pick]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const grid = document.querySelector(`[data-pick-grid="${btn.dataset.pick}"]`);
+      if (!grid) return;
+      grid.hidden = !grid.hidden;
+      btn.setAttribute("aria-expanded", String(!grid.hidden));
+    });
+  });
+  document.querySelectorAll("[data-pick-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const gridPos = ` (row ${btn.dataset.row}, col ${btn.dataset.col})`;
+      state = {
+        ...state,
+        result: {
+          ...state.result,
+          values: { ...state.result.values, [btn.dataset.pickKey]: btn.dataset.pickId },
+          notes: {
+            ...state.result.notes,
+            [btn.dataset.pickKey]: `user-picked — confirm in-game${gridPos}`,
+          },
+        },
+      };
+      render();
+    });
+  });
 
   document.querySelectorAll("[data-skin]").forEach((chip) => {
     chip.addEventListener("click", () =>

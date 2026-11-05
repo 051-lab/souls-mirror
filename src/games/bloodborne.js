@@ -537,6 +537,22 @@ const baseSkinSwatches = [
 // tone. Returns the top `count` ranked by CIEDE2000 against rendered
 // in-game colors. Suggestion only — the caller must get user
 // confirmation before writing the choice.
+
+// Visual option picker catalog. Thumbnails captured in the Day 2 master
+// run (2026-11-04): rendered in-game stills, one per option, cropped to
+// the feature. Lets the user PICK hair/beard/etc. by sight instead of
+// guessing blind from a count. Tattoo/Mark has no per-option renders
+// (not captured) and stays manual.
+const optionThumbs = {
+  "Face Preset": { prefix: "face-preset", idPrefix: "FacePreset", count: 10, cols: 3 },
+  Hair: { prefix: "hair", idPrefix: "Hair", count: 20, cols: 3 },
+  Brow: { prefix: "brow", idPrefix: "Brow", count: 11, cols: 3 },
+  Beard: { prefix: "beard", idPrefix: "Beard", count: 17, cols: 3 },
+  Eyelashes: { prefix: "eyelashes", idPrefix: "Eyelashes", count: 5, cols: 3 },
+  Glasses: { prefix: "glasses", idPrefix: "Glasses", count: 9, cols: 3 },
+  "Size of Pupils": { prefix: "pupils", idPrefix: "Pupil", count: 3, cols: 3 },
+};
+
 function suggestBaseSkin(skinRgb, count = 3) {
   if (!skinRgb) return [];
   return rankSkinSwatches(skinRgb, baseSkinSwatches).slice(0, count);
@@ -597,6 +613,7 @@ const config = {
   reference,
   baseSkinSwatches,
   suggestBaseSkin,
+  optionThumbs,
   menuNote:
     "Inventory verified against the Day 1 creator walkthrough (2026-11-01): " +
     "10 face presets, 20 hairstyles, 17 beards, 11 brows, 5 eyelash sets. " +
@@ -606,4 +623,4 @@ const config = {
 };
 
 export default config;
-export { applyReference, reference, endpoints, choiceOptions, baseSkinSwatches, suggestBaseSkin };
+export { applyReference, reference, endpoints, choiceOptions, baseSkinSwatches, suggestBaseSkin, optionThumbs };
