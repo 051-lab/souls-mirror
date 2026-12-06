@@ -21,14 +21,31 @@ export function range255(value, inMin, inMax, outMin, outMax) {
 
 // Measure the same face geometry for every supported game so that slider
 // mappings stay consistent across the Soulsborne family.
-export function computeMetrics(points, blendshapes = []) {
-  const p = (index) => points[index];
+export function computeMetrics(points, blendshapes = [], imageSize) {
+  const { width, height } = imageSize ?? {};
+  if (![width, height].every((n) => Number.isFinite(n) && n > 0)) {
+    throw new RangeError("Valid image dimensions are required for face measurements.");
+  }
+
+  // MediaPipe x and y are normalized to different axes of the source image.
+  // Measure in pixel space, then normalize by facial distances; keep the raw
+  // landmarks unchanged for preview drawing and photo color sampling.
+  const p = (index) => {
+    const point = points?.[index];
+    if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y)) {
+      throw new RangeError(`Invalid face landmark at index ${index}.`);
+    }
+    return { x: point.x * width, y: point.y * height };
+  };
   const dist = (a, b) => Math.hypot(p(a).x - p(b).x, p(a).y - p(b).y);
   const y = (index) => p(index).y;
   const x = (index) => p(index).x;
 
   const faceHeight = dist(10, 152);
   const faceWidth = dist(234, 454);
+  if (![faceHeight, faceWidth].every((n) => Number.isFinite(n) && n > 0)) {
+    throw new RangeError("Degenerate face geometry; use a clearer face image.");
+  }
   const eyeSpacing = dist(133, 362) / faceWidth;
   const leftEyeSize = dist(159, 145) / faceHeight;
   const rightEyeSize = dist(386, 374) / faceHeight;
@@ -45,7 +62,9 @@ export function computeMetrics(points, blendshapes = []) {
   const cheekWidthRatio = dist(147, 376) / faceWidth;
   const browHeight = ((y(70) + y(300)) / 2 - (y(159) + y(386)) / 2) / faceHeight;
   const faceRatio = faceHeight / faceWidth;
-  const noseJog = x(2) - (x(168) + x(152)) / 2;
+  // Normalize lateral offset by face width, not image width; crop and zoom
+  // must not change the measured shape of the same face.
+  const noseJog = (x(2) - (x(168) + x(152)) / 2) / faceWidth;
   const smile = blendshapes.find((shape) => shape.categoryName === "mouthSmileLeft")?.score || 0;
   const frown = blendshapes.find((shape) => shape.categoryName === "mouthFrownLeft")?.score || 0;
 
@@ -172,7 +191,10 @@ export function applySharedInference(values, notes, m) {
   set("Nose Position", mapRange(m.noseTipHeight, 0.17, 0.34, 196, 82)); // [Down|Up]: lower nose -> smaller value
   set("Nose Tip Height", mapRange(m.noseTipHeight, 0.17, 0.34, 216, 72)); // [Low|High]: lower tip -> smaller value
   set("Nose Height", mapRange(m.noseLengthRatio, 0.18, 0.33, 78, 212));
-  set("Nose Slant", mapRange(m.noseJog, -0.04, 0.04, 78, 190));
+  // Provisional migration: the old ±0.04 image-width scale assumed a face
+  // roughly half the image width. The new ±0.08 face-width scale is NOT
+  // game-calibrated; replace it using observed slider responses.
+  set("Nose Slant", mapRange(m.noseJog, -0.08, 0.08, 78, 190));
   set("Nostril Size", mapRange(m.noseWidthRatio, 0.23, 0.38, 82, 208));
   set("Nostril Width", mapRange(m.noseWidthRatio, 0.23, 0.38, 216, 72)); // [Wide|Narrow]: wider nostrils -> smaller value
   set("Nasal Size", mapRange(m.noseWidthRatio * m.noseLengthRatio, 0.045, 0.12, 78, 208));

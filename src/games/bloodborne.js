@@ -558,8 +558,8 @@ function suggestBaseSkin(skinRgb, count = 3) {
   return rankSkinSwatches(skinRgb, baseSkinSwatches).slice(0, count);
 }
 
-function infer(points, blendshapes) {
-  const m = computeMetrics(points, blendshapes);
+function infer(points, blendshapes, imageSize) {
+  const m = computeMetrics(points, blendshapes, imageSize);
   const { values, notes } = buildDefaults(config);
   applySharedInference(values, notes, m);
   applyReference(values, notes);

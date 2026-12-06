@@ -6,10 +6,15 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test \"research/lab/test-*.mjs\"",
+    "test:browser": "node --test research/lab/browser-smoke.mjs",
+    "calibration:plan": "node research/lab/calibration-plan.mjs"
   },
   "dependencies": {
     "vite": "^7.2.7"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
 }

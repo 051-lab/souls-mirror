@@ -1,0 +1,1305 @@
+{
+  "schemaVersion": 1,
+  "experiment": "bloodborne-slider-response-pilot",
+  "game": "bloodborne",
+  "status": "planned",
+  "environment": {
+    "titleId": null,
+    "gameVersion": null,
+    "platform": null,
+    "captureTool": null
+  },
+  "baseline": {
+    "id": "bb-pilot-baseline",
+    "targetOverrides": {
+      "Nose Size": 128,
+      "Eye Size": 128,
+      "Eye Spacing": 128,
+      "Mouth Width": 128,
+      "Chin Length": 128,
+      "Jaw Width": 128,
+      "Face Protrusion": 128,
+      "Nose Protrusion": 128,
+      "Forehead Depth": 128,
+      "Cheekbone Protrusion": 128
+    },
+    "requiredSettings": [
+      "Name",
+      "Origin",
+      "Age",
+      "Gender",
+      "Voice",
+      "Face Preset",
+      "Head",
+      "Chest",
+      "Abdomen",
+      "Arms",
+      "Legs",
+      "Base Skin Color",
+      "Skin Tone",
+      "Skin Color Layer 1",
+      "Skin Color Layer 2",
+      "Skin Color Layer 3",
+      "Nose Bridge Color",
+      "Cheek Color",
+      "Laugh Lines",
+      "Apparent Age",
+      "Facial Aesthetic",
+      "Form Emphasis",
+      "Nose Size",
+      "Nose/Forehead Ratio",
+      "Face Protrusion",
+      "Vertical Facial Spacing",
+      "Facial Feature Slant",
+      "Horizontal Facial Spacing",
+      "Forehead Depth",
+      "Forehead Protrusion",
+      "Nose Bridge Height",
+      "Bridge Protrusion 1",
+      "Bridge Protrusion 2",
+      "Nose Bridge Width",
+      "Brow Ridge Height",
+      "Inner Brow Ridge",
+      "Outer Brow Ridge",
+      "Eye Position",
+      "Eye Size",
+      "Eye Slant",
+      "Eye Spacing",
+      "Nose Ridge Depth",
+      "Nose Ridge Length",
+      "Nose Position",
+      "Nose Tip Height",
+      "Nose Protrusion",
+      "Nose Height",
+      "Nose Slant",
+      "Nostril Slant",
+      "Nostril Size",
+      "Nostril Width",
+      "Nasal Size",
+      "Cheekbone Height",
+      "Cheekbone Depth",
+      "Cheekbone Width",
+      "Cheekbone Protrusion",
+      "Cheek Thickness",
+      "Lip Shape",
+      "Mouth Expression",
+      "Lip Fullness",
+      "Lip Size",
+      "Lip Protrusion",
+      "Lip Thickness",
+      "Mouth Protrusion",
+      "Mouth Slant",
+      "Occlusion",
+      "Mouth Position",
+      "Mouth Width",
+      "Mouth-Chin Distance",
+      "Chin Tip Position",
+      "Chin Length",
+      "Chin Protrusion",
+      "Chin Depth",
+      "Chin Size",
+      "Chin Height",
+      "Chin Width",
+      "Jaw Protrusion",
+      "Jaw Width",
+      "Lower Jaw",
+      "Jaw Contour",
+      "Tone Around Eyes",
+      "Eye Socket Brightness",
+      "Eyelid Brightness",
+      "Eyelid Color",
+      "Eyeliner",
+      "Eye Shadow",
+      "Lipstick 1",
+      "Lipstick 2",
+      "Hair/Brow/Beard Color",
+      "Hair",
+      "Hair Color Red",
+      "Hair Color Green",
+      "Hair Color Blue",
+      "Brow",
+      "Brow Color Red",
+      "Brow Color Green",
+      "Brow Color Blue",
+      "Beard",
+      "Beard Color Red",
+      "Beard Color Green",
+      "Beard Color Blue",
+      "Eyelashes",
+      "Eyelash Color Red",
+      "Eyelash Color Green",
+      "Eyelash Color Blue",
+      "Size of Pupils",
+      "Pupil Color Red",
+      "Pupil Color Green",
+      "Pupil Color Blue",
+      "Right Pupil Size",
+      "Right Pupil Color Red",
+      "Right Pupil Color Green",
+      "Right Pupil Color Blue",
+      "Left Pupil Size",
+      "Left Pupil Color Red",
+      "Left Pupil Color Green",
+      "Left Pupil Color Blue",
+      "Tattoo / Mark",
+      "Tattoo / Mark Color Red",
+      "Tattoo / Mark Color Green",
+      "Tattoo / Mark Color Blue",
+      "Glasses",
+      "Glasses Color Red",
+      "Glasses Color Green",
+      "Glasses Color Blue",
+      "Tattoo Position Vertical",
+      "Tattoo Position Horizontal",
+      "Tattoo Angle",
+      "Tattoo Expansion"
+    ],
+    "observedValues": null
+  },
+  "configurations": [
+    {
+      "id": "bb-pilot-baseline",
+      "change": null,
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-baseline--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-baseline--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-baseline--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s01-v000",
+      "change": {
+        "slider": "Nose Size",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s01-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s01-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s01-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s01-v064",
+      "change": {
+        "slider": "Nose Size",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s01-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s01-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s01-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s01-v192",
+      "change": {
+        "slider": "Nose Size",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s01-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s01-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s01-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s01-v255",
+      "change": {
+        "slider": "Nose Size",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s01-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s01-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s01-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s02-v000",
+      "change": {
+        "slider": "Eye Size",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s02-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s02-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s02-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s02-v064",
+      "change": {
+        "slider": "Eye Size",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s02-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s02-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s02-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s02-v192",
+      "change": {
+        "slider": "Eye Size",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s02-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s02-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s02-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s02-v255",
+      "change": {
+        "slider": "Eye Size",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s02-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s02-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s02-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s03-v000",
+      "change": {
+        "slider": "Eye Spacing",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s03-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s03-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s03-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s03-v064",
+      "change": {
+        "slider": "Eye Spacing",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s03-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s03-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s03-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s03-v192",
+      "change": {
+        "slider": "Eye Spacing",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s03-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s03-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s03-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s03-v255",
+      "change": {
+        "slider": "Eye Spacing",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s03-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s03-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s03-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s04-v000",
+      "change": {
+        "slider": "Mouth Width",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s04-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s04-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s04-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s04-v064",
+      "change": {
+        "slider": "Mouth Width",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s04-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s04-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s04-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s04-v192",
+      "change": {
+        "slider": "Mouth Width",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s04-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s04-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s04-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s04-v255",
+      "change": {
+        "slider": "Mouth Width",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s04-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s04-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s04-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s05-v000",
+      "change": {
+        "slider": "Chin Length",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s05-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s05-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s05-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s05-v064",
+      "change": {
+        "slider": "Chin Length",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s05-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s05-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s05-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s05-v192",
+      "change": {
+        "slider": "Chin Length",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s05-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s05-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s05-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s05-v255",
+      "change": {
+        "slider": "Chin Length",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s05-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s05-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s05-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s06-v000",
+      "change": {
+        "slider": "Jaw Width",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s06-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s06-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s06-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s06-v064",
+      "change": {
+        "slider": "Jaw Width",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s06-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s06-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s06-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s06-v192",
+      "change": {
+        "slider": "Jaw Width",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s06-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s06-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s06-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s06-v255",
+      "change": {
+        "slider": "Jaw Width",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s06-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s06-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s06-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s07-v000",
+      "change": {
+        "slider": "Face Protrusion",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s07-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s07-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s07-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s07-v064",
+      "change": {
+        "slider": "Face Protrusion",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s07-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s07-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s07-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s07-v192",
+      "change": {
+        "slider": "Face Protrusion",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s07-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s07-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s07-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s07-v255",
+      "change": {
+        "slider": "Face Protrusion",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s07-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s07-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s07-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s08-v000",
+      "change": {
+        "slider": "Nose Protrusion",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s08-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s08-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s08-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s08-v064",
+      "change": {
+        "slider": "Nose Protrusion",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s08-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s08-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s08-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s08-v192",
+      "change": {
+        "slider": "Nose Protrusion",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s08-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s08-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s08-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s08-v255",
+      "change": {
+        "slider": "Nose Protrusion",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s08-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s08-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s08-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s09-v000",
+      "change": {
+        "slider": "Forehead Depth",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s09-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s09-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s09-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s09-v064",
+      "change": {
+        "slider": "Forehead Depth",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s09-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s09-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s09-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s09-v192",
+      "change": {
+        "slider": "Forehead Depth",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s09-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s09-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s09-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s09-v255",
+      "change": {
+        "slider": "Forehead Depth",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s09-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s09-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s09-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s10-v000",
+      "change": {
+        "slider": "Cheekbone Protrusion",
+        "from": 128,
+        "value": 0
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s10-v000--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s10-v000--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s10-v000--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s10-v064",
+      "change": {
+        "slider": "Cheekbone Protrusion",
+        "from": 128,
+        "value": 64
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s10-v064--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s10-v064--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s10-v064--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s10-v192",
+      "change": {
+        "slider": "Cheekbone Protrusion",
+        "from": 128,
+        "value": 192
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s10-v192--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s10-v192--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s10-v192--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "id": "bb-pilot-s10-v255",
+      "change": {
+        "slider": "Cheekbone Protrusion",
+        "from": 128,
+        "value": 255
+      },
+      "captures": [
+        {
+          "view": "front",
+          "filename": "bb-pilot-s10-v255--front.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-three-quarter",
+          "filename": "bb-pilot-s10-v255--left-three-quarter.png",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "view": "left-profile",
+          "filename": "bb-pilot-s10-v255--left-profile.png",
+          "status": "pending",
+          "sha256": null
+        }
+      ]
+    }
+  ]
+}

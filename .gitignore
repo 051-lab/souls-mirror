@@ -5,3 +5,5 @@ dist/
 .DS_Store
 npm-debug.log*
 verify*.mjs
+# Local calibration evidence may contain private reference images or saves.
+research/calibration/local/

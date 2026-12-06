@@ -98,14 +98,15 @@ function currentGame() {
   return getGame(state.gameId);
 }
 
-function selectGame(gameId) {
-  if (gameId === state.gameId) return;
+function clearActiveImage() {
   if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
   activeObjectUrl = null;
   activeImage = null;
-  setState({
-    gameId,
-    result: defaultResult(getGame(gameId)),
+}
+
+function resetPhotoState(game = currentGame()) {
+  return {
+    result: defaultResult(game),
     metrics: null,
     confidence: 0,
     checks: null,
@@ -114,9 +115,19 @@ function selectGame(gameId) {
     imageName: "",
     skinSuggestions: null,
     skinSample: null,
+  };
+}
+
+function selectGame(gameId) {
+  if (gameId === state.gameId) return;
+  clearActiveImage();
+  setState({
+    gameId,
+    ...resetPhotoState(getGame(gameId)),
+    isLoading: faceLandmarker ? false : state.isLoading,
     status: faceLandmarker
       ? `Switched to ${getGame(gameId).name}. Upload a face image to begin.`
-      : "Loading face analysis model...",
+      : state.status,
   });
 }
 
@@ -164,8 +175,8 @@ function render() {
           </div>
           <div class="actions">
             <button id="sampleBtn" type="button">Calibration preset</button>
-            <button id="exportJson" type="button" ${state.result ? "" : "disabled"}>Export JSON</button>
-            <button id="exportCsv" type="button" ${state.result ? "" : "disabled"}>Export CSV</button>
+            <button id="exportJson" type="button" ${state.result && !state.isLoading ? "" : "disabled"}>Export JSON</button>
+            <button id="exportCsv" type="button" ${state.result && !state.isLoading ? "" : "disabled"}>Export CSV</button>
           </div>
         </div>
 
@@ -395,7 +406,9 @@ function bindEvents() {
   document.querySelector("#sampleBtn").addEventListener("click", () => {
     const game = currentGame();
     const sample = game.sample();
+    clearActiveImage();
     setState({
+      isLoading: faceLandmarker ? false : state.isLoading,
       result: { values: sample.values, notes: sample.notes },
       metrics: sample.metrics,
       confidence: sample.confidence,
@@ -501,6 +514,7 @@ function onSliderChange(event) {
 }
 
 function exportJson() {
+  if (state.isLoading) return;
   const game = currentGame();
   const payload = {
     meta: {
@@ -517,6 +531,7 @@ function exportJson() {
 }
 
 function exportCsv() {
+  if (state.isLoading) return;
   const game = currentGame();
   const rows = [
     ["META", "app", "souls-mirror"],
@@ -539,43 +554,42 @@ async function loadImageFile(file) {
     setState({ status: "Face model is still loading. Try again in a moment." });
     return;
   }
-  if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
-  activeObjectUrl = URL.createObjectURL(file);
+  clearActiveImage();
+  const url = URL.createObjectURL(file);
+  activeObjectUrl = url;
+  setState({ ...resetPhotoState(), isLoading: true, status: "Loading image..." });
   const image = new Image();
   image.onload = async () => {
+    if (activeObjectUrl !== url) return;
     activeImage = image;
     setState({ isLoading: true, imageName: file.name, status: "Analyzing face geometry..." });
     await analyzeImage(image);
   };
-  image.onerror = () => setState({ status: "That file could not be loaded as an image." });
-  image.src = activeObjectUrl;
+  image.onerror = () => {
+    if (activeObjectUrl !== url) return;
+    clearActiveImage();
+    setState({ ...resetPhotoState(), isLoading: false, status: "That file could not be loaded as an image." });
+  };
+  image.src = url;
 }
 
 async function analyzeImage(image) {
+  const game = currentGame();
   try {
     const detection = faceLandmarker.detect(image);
     const [landmarks] = detection.faceLandmarks;
     if (!landmarks) {
-      // Reset the whole photo-derived state: exporting the previous
-      // photo's sheet under a new photo's name would be a silent error.
+      clearActiveImage();
       setState({
+        ...resetPhotoState(game),
         isLoading: false,
         status: "No face found. Try a brighter front-facing image.",
-        result: defaultResult(game),
-        metrics: null,
-        confidence: 0,
-        checks: null,
-        coverage: null,
-        landmarks: [],
-        skinSuggestions: null,
-        skinSample: null,
-        imageName: "",
       });
       return;
     }
 
-    const game = currentGame();
-    const analysis = game.infer(landmarks, detection.faceBlendshapes?.[0]?.categories || []);
+    const imageSize = { width: image.naturalWidth || image.width, height: image.naturalHeight || image.height };
+    const analysis = game.infer(landmarks, detection.faceBlendshapes?.[0]?.categories || [], imageSize);
     // Sample hair/brow/beard/eyelash/pupil colors from the photo itself.
     // Guarded: a color failure must never break the geometry sheet.
     try {
@@ -619,7 +633,8 @@ async function analyzeImage(image) {
       status: `Analyzed ${state.imageName || "image"} for ${game.name}. Slider sheet updated.`,
     });
   } catch (error) {
-    setState({ isLoading: false, status: `Analysis failed: ${error.message}` });
+    clearActiveImage();
+    setState({ ...resetPhotoState(game), isLoading: false, status: `Analysis failed: ${error.message}` });
   }
 }
 

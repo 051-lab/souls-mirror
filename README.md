@@ -13,7 +13,8 @@ so every game shares the same analyzer while keeping its own menus and values.
 | --------------- | ---------- | ----------------- |
 | Bloodborne      | PS4        | Working prototype |
 | Demon's Souls   | PS3        | Added — verify menu names against your copy |
-| Dark Souls 1–3  | —          | Planned           |
+| Dark Souls I / Remastered | PS3 / 360 / PC | Added — needs validation |
+| Dark Souls II–III | —        | Planned           |
 | Elden Ring      | —          | Planned           |
 
 ## How It Works
@@ -23,7 +24,9 @@ so every game shares the same analyzer while keeping its own menus and values.
   chin height, nose length, and more).
 - Each game config (`src/games/*.js`) maps those measurements to that game's 0-255 menus.
   The shared geometry mapping lives in `src/engine.js`.
-- Confidence score plus measured feature ratios.
+- Photo-quality checks plus measured feature ratios (not a likeness percentage).
+- Geometry is measured with the source image dimensions, so padding/cropping and uniform resizing do not distort the same landmark proportions. This is still a heuristic, not a game-calibrated solver.
+- Bloodborne: 40 recorded base-skin swatches for relative ranking, photo color sampling and 75 existing visual option thumbnails.
 - Export the full sheet as **JSON** or **CSV** for manual entry in-game.
 
 ## Project Structure
@@ -59,6 +62,29 @@ npm run preview
 The production build is a static site (Vite) and can be hosted anywhere — Netlify, GitHub
 Pages, or Cloudflare Pages.
 
+## Development and calibration
+
+Use a recent Node release (22.12+ or 24 suggested).
+
+```bash
+npm ci
+npm test
+npm run build
+# Optional browser integration smoke test:
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser test uses synthetic landmark fixtures in place of the external
+MediaPipe model; it verifies app integration and exports, not real model accuracy.
+Set `CHROMIUM_PATH` to an installed compatible browser if needed.
+
+The [Bloodborne calibration pilot](research/calibration/README.md) describes
+a reproducible experiment: 41 configurations across three views (123 planned
+captures). The plan and checklist ship with zero measurements and can be
+regenerated using `npm run -s calibration:plan` or
+`npm run -s calibration:plan -- --csv`. Record actual evidence locally.
+
 ## Public Release Notes
 
 - Face analysis runs fully in the browser; no photos leave the device.
@@ -70,9 +96,9 @@ Pages, or Cloudflare Pages.
 ## Roadmap
 
 1. Build a calibration dataset from known slider sheets + in-game screenshots; tune mappings.
-2. Add source-photo color sampling for skin, hair, brow, beard, lips, and pupils.
-3. Editable review mode before export and visual source-vs-result comparison.
-4. Add Demon's Souls (PS5 remake), Dark Souls 1–3, and Elden Ring game modules.
+2. Improve existing photo color sampling and skin swatch ranking with controlled captures and lighting.
+3. Improve the existing editable review mode; compare source to actual in-game results.
+4. Validate Dark Souls I and Demon's Souls (PS3); add Demon's Souls (PS5 remake), Dark Souls II–III, and Elden Ring game modules.
 5. Shareable community "Souls sliders" export layout.
 
 ## Research Basis
